@@ -105,6 +105,19 @@ async function haalMeldingen(diensten, vorige) {
   }
 }
 
+// Storingen en onderhoud uit het klantportaal. Is dat niet bereikbaar, dan blijven de vorige staan.
+export async function haalPortaal(vorige, haal = fetch) {
+  try {
+    const r = await haal('https://mijn.stavanto.nl/status/meldingen.json', { signal: AbortSignal.timeout(15000) });
+    const lijst = await r.json();
+    if (!r.ok || !Array.isArray(lijst)) throw new Error(r.status);
+    return lijst;
+  } catch (fout) {
+    console.warn('Meldingen uit het portaal ophalen lukte niet:', fout.message);
+    return vorige.filter(m => String(m.id).startsWith('p'));
+  }
+}
+
 async function start() {
   const map = new URL('../pagina/', import.meta.url);
   const { XCLOUD_TOKEN: sleutel, XCLOUD_SERVER: server } = process.env;
@@ -114,7 +127,8 @@ async function start() {
   const nu = new Date().toISOString();
   const gemeten = await Promise.all(diensten.map(async d =>
     werkBij(vorige.diensten.find(v => v.id === d.id), d, d.bron === 'xcloud' ? await meetServer({ sleutel, server }) : await meet(d.url), nu.slice(0, 10))));
-  const meldingen = await haalMeldingen(diensten, vorige.meldingen);
+  const [portaal, github] = await Promise.all([haalPortaal(vorige.meldingen), haalMeldingen(diensten, vorige.meldingen.filter(m => !String(m.id).startsWith('p')))]);
+  const meldingen = [...portaal, ...github].sort((a, b) => (a.begin < b.begin ? 1 : -1));
 
   await mkdir(new URL('plaatje/', map), { recursive: true });
   const woord = { goed: 'werkt', traag: 'is traag', storing: 'heeft een storing', onbekend: 'is niet gemeten' };

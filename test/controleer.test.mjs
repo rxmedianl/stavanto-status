@@ -61,3 +61,10 @@ test('de stand van de server komt uit xCloud, en zonder antwoord is het geen sto
   const dagen = [{ datum: 'd', metingen: 1, goed: 1 }];
   assert.deepEqual(werkBij({ dagen }, dienst, { status: 'onbekend', ms: null }, 'e').dagen, dagen);
 });
+
+test('meldingen uit het portaal blijven staan als het portaal niet antwoordt', async () => {
+  const { haalPortaal } = await import('../scripts/controleer.mjs');
+  const oud = [{ id: 'p1', titel: 'Onderhoud' }, { id: 7, titel: 'Van GitHub' }];
+  assert.deepEqual(await haalPortaal(oud, async () => { throw new Error('weg'); }), [oud[0]]);
+  assert.deepEqual(await haalPortaal(oud, async () => new Response('[]')), []);
+});

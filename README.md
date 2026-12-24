@@ -24,7 +24,11 @@ Zet hier geen klanten in. De lijst en de meldingen zijn openbaar. De controle we
 
 Zonder sleutel blijft deze dienst weg. Geeft xCloud geen antwoord, dan staat er "Niet gemeten" en telt het niet als storing.
 
-## Een storing melden
+## Een storing of onderhoud melden
+
+Normaal doe je dit in het klantportaal, onder Beheer > Storing of onderhoud melden. Deze pagina haalt de meldingen daar op, en het portaal mailt iedereen die is ingeschreven.
+
+Ligt de server met het portaal eruit? Dan kan het hier:
 
 Open een issue en geef het label `storing`, eventueel met het label van de dienst. Reacties worden updates. Sluit je het issue, dan staat de storing op opgelost. Dit werkt ook in de GitHub-app op je telefoon.
 
@@ -32,7 +36,6 @@ Open een issue en geef het label `storing`, eventueel met het label van de diens
 
 | Bestand | Waarvoor |
 | --- | --- |
-| `widget.js` | Statusmelding op een andere website |
 | `status.json` | Alle metingen en meldingen |
 | `plaatje/<id>.svg` | Plaatje voor in een mail of README |
 | `feed.xml` | Abonneren op meldingen |
