@@ -1,0 +1,32 @@
+{
+ "bijgewerkt": "2026-12-24T22:50:07.907Z",
+ "diensten": [
+  {
+   "id": "website",
+   "naam": "Website",
+   "status": "goed",
+   "ms": 427,
+   "dagen": [
+    {
+     "datum": "2026-12-24",
+     "metingen": 1,
+     "goed": 1
+    }
+   ]
+  },
+  {
+   "id": "portaal",
+   "naam": "Klantportaal",
+   "status": "goed",
+   "ms": 389,
+   "dagen": [
+    {
+     "datum": "2026-12-24",
+     "metingen": 1,
+     "goed": 1
+    }
+   ]
+  }
+ ],
+ "meldingen": []
+}
