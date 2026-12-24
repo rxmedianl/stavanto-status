@@ -1,0 +1,7 @@
+{
+  "name": "stavanto-status",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "controleer": "node scripts/controleer.mjs", "test": "node --test" }
+}
