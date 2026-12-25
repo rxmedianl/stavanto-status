@@ -1,11 +1,11 @@
 {
- "bijgewerkt": "2026-12-25T11:04:56.912Z",
+ "bijgewerkt": "2026-12-25T11:39:59.722Z",
  "diensten": [
   {
    "id": "website",
    "naam": "Website",
    "status": "goed",
-   "ms": 483,
+   "ms": 346,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -14,8 +14,8 @@
     },
     {
      "datum": "2026-12-25",
-     "metingen": 20,
-     "goed": 20
+     "metingen": 21,
+     "goed": 21
     }
    ]
   },
@@ -23,7 +23,7 @@
    "id": "portaal",
    "naam": "Klantportaal",
    "status": "goed",
-   "ms": 726,
+   "ms": 304,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -32,8 +32,8 @@
     },
     {
      "datum": "2026-12-25",
-     "metingen": 20,
-     "goed": 20
+     "metingen": 21,
+     "goed": 21
     }
    ]
   },
@@ -41,12 +41,12 @@
    "id": "mail",
    "naam": "Stavanto Mail",
    "status": "goed",
-   "ms": 466,
+   "ms": 304,
    "dagen": [
     {
      "datum": "2026-12-25",
-     "metingen": 2,
-     "goed": 2
+     "metingen": 3,
+     "goed": 3
     }
    ]
   },
@@ -63,8 +63,8 @@
     },
     {
      "datum": "2026-12-25",
-     "metingen": 20,
-     "goed": 20
+     "metingen": 21,
+     "goed": 21
     }
    ]
   }
@@ -78,8 +78,8 @@
    "dagen": [
     {
      "datum": "2026-12-25",
-     "metingen": 1,
-     "goed": 1
+     "metingen": 2,
+     "goed": 2
     }
    ],
    "kent": {
@@ -97,8 +97,8 @@
    "dagen": [
     {
      "datum": "2026-12-25",
-     "metingen": 1,
-     "goed": 1
+     "metingen": 2,
+     "goed": 2
     }
    ],
    "kent": {
@@ -116,8 +116,8 @@
    "dagen": [
     {
      "datum": "2026-12-25",
-     "metingen": 1,
-     "goed": 1
+     "metingen": 2,
+     "goed": 2
     }
    ],
    "kent": {
@@ -135,8 +135,8 @@
    "dagen": [
     {
      "datum": "2026-12-25",
-     "metingen": 1,
-     "goed": 1
+     "metingen": 2,
+     "goed": 2
     }
    ],
    "kent": {
@@ -154,8 +154,8 @@
    "dagen": [
     {
      "datum": "2026-12-25",
-     "metingen": 1,
-     "goed": 1
+     "metingen": 2,
+     "goed": 2
     }
    ],
    "kent": {
