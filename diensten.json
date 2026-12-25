@@ -1,5 +1,6 @@
 [
   { "id": "website", "naam": "Website", "url": "https://stavanto.nl/" },
   { "id": "portaal", "naam": "Klantportaal", "url": "https://mijn.stavanto.nl/gezond" },
+  { "id": "mail", "naam": "Stavanto Mail", "url": "https://mail.stavanto.nl/gezond" },
   { "id": "hosting", "naam": "Hosting", "bron": "xcloud" }
 ]
