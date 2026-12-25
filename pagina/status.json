@@ -1,11 +1,11 @@
 {
- "bijgewerkt": "2026-12-25T21:54:40.741Z",
+ "bijgewerkt": "2026-12-25T22:39:20.007Z",
  "diensten": [
   {
    "id": "website",
    "naam": "Website",
    "status": "goed",
-   "ms": 522,
+   "ms": 375,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -14,8 +14,8 @@
     },
     {
      "datum": "2026-12-25",
-     "metingen": 35,
-     "goed": 35
+     "metingen": 36,
+     "goed": 36
     }
    ]
   },
@@ -23,7 +23,7 @@
    "id": "portaal",
    "naam": "Klantportaal",
    "status": "goed",
-   "ms": 488,
+   "ms": 343,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -32,8 +32,8 @@
     },
     {
      "datum": "2026-12-25",
-     "metingen": 35,
-     "goed": 35
+     "metingen": 36,
+     "goed": 36
     }
    ]
   },
@@ -41,12 +41,12 @@
    "id": "mail",
    "naam": "Stavanto Mail",
    "status": "goed",
-   "ms": 512,
+   "ms": 349,
    "dagen": [
     {
      "datum": "2026-12-25",
-     "metingen": 17,
-     "goed": 17
+     "metingen": 18,
+     "goed": 18
     }
    ]
   },
@@ -63,8 +63,8 @@
     },
     {
      "datum": "2026-12-25",
-     "metingen": 35,
-     "goed": 35
+     "metingen": 36,
+     "goed": 36
     }
    ]
   }
@@ -78,8 +78,8 @@
    "dagen": [
     {
      "datum": "2026-12-25",
-     "metingen": 16,
-     "goed": 16
+     "metingen": 17,
+     "goed": 17
     }
    ],
    "kent": {
@@ -97,8 +97,8 @@
    "dagen": [
     {
      "datum": "2026-12-25",
-     "metingen": 16,
-     "goed": 16
+     "metingen": 17,
+     "goed": 17
     }
    ],
    "kent": {
@@ -116,8 +116,8 @@
    "dagen": [
     {
      "datum": "2026-12-25",
-     "metingen": 16,
-     "goed": 16
+     "metingen": 17,
+     "goed": 17
     }
    ],
    "kent": {
@@ -135,8 +135,8 @@
    "dagen": [
     {
      "datum": "2026-12-25",
-     "metingen": 16,
-     "goed": 16
+     "metingen": 17,
+     "goed": 17
     }
    ],
    "kent": {
@@ -154,8 +154,8 @@
    "dagen": [
     {
      "datum": "2026-12-25",
-     "metingen": 16,
-     "goed": 16
+     "metingen": 17,
+     "goed": 17
     }
    ],
    "kent": {
@@ -172,7 +172,7 @@
    "soort": "onderhoud",
    "titel": "Onderhoud aan onze server",
    "dienst": "hosting",
-   "open": true,
+   "open": false,
    "begin": "2026-12-25T21:00:00.000Z",
    "einde": "2026-12-25T22:00:00.000Z",
    "updates": [
