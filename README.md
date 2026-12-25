@@ -24,6 +24,10 @@ Zet hier geen klanten in. De lijst en de meldingen zijn openbaar. De controle we
 
 Zonder sleutel blijft deze dienst weg. Geeft xCloud geen antwoord, dan staat er "Niet gemeten" en telt het niet als storing.
 
+### Mailaanbieders
+
+In `aanbieders.json` staan bekende mailaanbieders. We kijken of hun servers voor ophalen en versturen antwoorden, zonder in te loggen. Bij Gmail tellen ook storingen mee die Google zelf meldt. Een server die nog nooit antwoordde, telt niet als storing: sommige aanbieders laten computers in een datacentrum niet toe. Zet hier geen mailservers van klanten in.
+
 ## Een storing of onderhoud melden
 
 Normaal doe je dit in het klantportaal, onder Beheer > Storing of onderhoud melden. Deze pagina haalt de meldingen daar op, en het portaal mailt iedereen die is ingeschreven.

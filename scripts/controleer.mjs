@@ -2,6 +2,7 @@
 // Meldingen komen uit GitHub-issues met het label "storing".
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { meetAanbieders } from './aanbieders.mjs';
 
 const TRAAG_MS = 2500;
 const DAGEN = 90;
@@ -127,17 +128,19 @@ async function start() {
   const nu = new Date().toISOString();
   const gemeten = await Promise.all(diensten.map(async d =>
     werkBij(vorige.diensten.find(v => v.id === d.id), d, d.bron === 'xcloud' ? await meetServer({ sleutel, server }) : await meet(d.url), nu.slice(0, 10))));
+  const mail = (await meetAanbieders(JSON.parse(await readFile(new URL('../aanbieders.json', import.meta.url), 'utf8')), vorige.aanbieders ?? []))
+    .map(({ dienst, meting, extra }) => ({ ...werkBij(vorige.aanbieders?.find(v => v.id === dienst.id), dienst, meting, nu.slice(0, 10)), ...extra }));
   const [portaal, github] = await Promise.all([haalPortaal(vorige.meldingen), haalMeldingen(diensten, vorige.meldingen.filter(m => !String(m.id).startsWith('p')))]);
   const meldingen = [...portaal, ...github].sort((a, b) => (a.begin < b.begin ? 1 : -1));
 
   await mkdir(new URL('plaatje/', map), { recursive: true });
   const woord = { goed: 'werkt', traag: 'is traag', storing: 'heeft een storing', onbekend: 'is niet gemeten' };
   await Promise.all([
-    writeFile(new URL('status.json', map), JSON.stringify({ bijgewerkt: nu, diensten: gemeten, meldingen }, null, 1) + '\n'),
+    writeFile(new URL('status.json', map), JSON.stringify({ bijgewerkt: nu, diensten: gemeten, aanbieders: mail, meldingen }, null, 1) + '\n'),
     writeFile(new URL('feed.xml', map), maakFeed(meldingen, 'https://status.stavanto.nl/')),
     ...gemeten.map(d => writeFile(new URL(`plaatje/${d.id}.svg`, map), maakPlaatje(`${d.naam} ${woord[d.status]}`, d.status))),
   ]);
-  for (const d of gemeten) console.log(`${d.naam}: ${d.status}${d.ms === null ? '' : ` (${d.ms} ms)`}`);
+  for (const d of [...gemeten, ...mail]) console.log(`${d.naam}: ${d.status}${d.ms === null ? '' : ` (${d.ms} ms)`}`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) await start();

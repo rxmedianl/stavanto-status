@@ -1,0 +1,7 @@
+[
+  { "id": "microsoft", "naam": "Microsoft 365 en Outlook", "ophalen": "outlook.office365.com:993", "versturen": "smtp.office365.com:587", "meer": "https://status.cloud.microsoft/" },
+  { "id": "gmail", "naam": "Gmail", "ophalen": "imap.gmail.com:993", "versturen": "smtp.gmail.com:587", "meer": "https://www.google.com/appsstatus/dashboard/", "bron": "google" },
+  { "id": "icloud", "naam": "iCloud Mail", "ophalen": "imap.mail.me.com:993", "versturen": "smtp.mail.me.com:587", "meer": "https://www.apple.com/nl/support/systemstatus/" },
+  { "id": "kpn", "naam": "KPN Mail", "ophalen": "imap.kpnmail.nl:993", "versturen": "smtp.kpnmail.nl:587" },
+  { "id": "ziggo", "naam": "Ziggo Mail", "ophalen": "imap.ziggo.nl:993", "versturen": "smtp.ziggo.nl:587" }
+]
