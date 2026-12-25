@@ -1,11 +1,11 @@
 {
- "bijgewerkt": "2026-12-25T04:31:23.434Z",
+ "bijgewerkt": "2026-12-25T05:28:40.214Z",
  "diensten": [
   {
    "id": "website",
    "naam": "Website",
    "status": "goed",
-   "ms": 539,
+   "ms": 636,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -14,8 +14,8 @@
     },
     {
      "datum": "2026-12-25",
-     "metingen": 8,
-     "goed": 8
+     "metingen": 9,
+     "goed": 9
     }
    ]
   },
@@ -23,7 +23,7 @@
    "id": "portaal",
    "naam": "Klantportaal",
    "status": "goed",
-   "ms": 528,
+   "ms": 555,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -32,8 +32,8 @@
     },
     {
      "datum": "2026-12-25",
-     "metingen": 8,
-     "goed": 8
+     "metingen": 9,
+     "goed": 9
     }
    ]
   },
@@ -50,8 +50,8 @@
     },
     {
      "datum": "2026-12-25",
-     "metingen": 8,
-     "goed": 8
+     "metingen": 9,
+     "goed": 9
     }
    ]
   }
