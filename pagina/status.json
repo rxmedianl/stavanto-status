@@ -1,11 +1,11 @@
 {
- "bijgewerkt": "2026-12-25T07:44:05.352Z",
+ "bijgewerkt": "2026-12-25T08:37:26.657Z",
  "diensten": [
   {
    "id": "website",
    "naam": "Website",
    "status": "goed",
-   "ms": 771,
+   "ms": 525,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -14,8 +14,8 @@
     },
     {
      "datum": "2026-12-25",
-     "metingen": 14,
-     "goed": 14
+     "metingen": 15,
+     "goed": 15
     }
    ]
   },
@@ -23,7 +23,7 @@
    "id": "portaal",
    "naam": "Klantportaal",
    "status": "goed",
-   "ms": 453,
+   "ms": 485,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -32,8 +32,8 @@
     },
     {
      "datum": "2026-12-25",
-     "metingen": 14,
-     "goed": 14
+     "metingen": 15,
+     "goed": 15
     }
    ]
   },
@@ -50,11 +50,27 @@
     },
     {
      "datum": "2026-12-25",
-     "metingen": 14,
-     "goed": 14
+     "metingen": 15,
+     "goed": 15
     }
    ]
   }
  ],
- "meldingen": []
+ "meldingen": [
+  {
+   "id": "p1",
+   "soort": "onderhoud",
+   "titel": "Onderhoud aan onze server",
+   "dienst": "hosting",
+   "open": true,
+   "begin": "2026-12-25T21:00:00.000Z",
+   "einde": "2026-12-25T22:00:00.000Z",
+   "updates": [
+    {
+     "tijd": "2026-12-25T08:09:11.075Z",
+     "tekst": "We voeren updates uit op onze server. Websites en andere diensten kunnen daardoor tijdelijk niet bereikbaar zijn. Je hoeft zelf niets te doen. Na het onderhoud werkt alles vanzelf weer."
+    }
+   ]
+  }
+ ]
 }
