@@ -1,11 +1,11 @@
 {
- "bijgewerkt": "2026-12-27T02:19:16.137Z",
+ "bijgewerkt": "2026-12-27T03:06:30.965Z",
  "diensten": [
   {
    "id": "website",
    "naam": "Website",
    "status": "goed",
-   "ms": 641,
+   "ms": 419,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -24,8 +24,8 @@
     },
     {
      "datum": "2026-12-27",
-     "metingen": 3,
-     "goed": 3
+     "metingen": 4,
+     "goed": 4
     }
    ]
   },
@@ -33,7 +33,7 @@
    "id": "portaal",
    "naam": "Klantportaal",
    "status": "goed",
-   "ms": 492,
+   "ms": 395,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -52,8 +52,8 @@
     },
     {
      "datum": "2026-12-27",
-     "metingen": 3,
-     "goed": 3
+     "metingen": 4,
+     "goed": 4
     }
    ]
   },
@@ -61,7 +61,7 @@
    "id": "mail",
    "naam": "Stavanto Mail",
    "status": "goed",
-   "ms": 526,
+   "ms": 434,
    "dagen": [
     {
      "datum": "2026-12-25",
@@ -75,8 +75,8 @@
     },
     {
      "datum": "2026-12-27",
-     "metingen": 3,
-     "goed": 3
+     "metingen": 4,
+     "goed": 4
     }
    ]
   },
@@ -103,8 +103,8 @@
     },
     {
      "datum": "2026-12-27",
-     "metingen": 3,
-     "goed": 3
+     "metingen": 4,
+     "goed": 4
     }
    ]
   }
@@ -128,8 +128,8 @@
     },
     {
      "datum": "2026-12-27",
-     "metingen": 3,
-     "goed": 3
+     "metingen": 4,
+     "goed": 4
     }
    ],
    "kent": {
@@ -157,8 +157,8 @@
     },
     {
      "datum": "2026-12-27",
-     "metingen": 3,
-     "goed": 3
+     "metingen": 4,
+     "goed": 4
     }
    ],
    "kent": {
@@ -186,8 +186,8 @@
     },
     {
      "datum": "2026-12-27",
-     "metingen": 3,
-     "goed": 3
+     "metingen": 4,
+     "goed": 4
     }
    ],
    "kent": {
@@ -215,8 +215,8 @@
     },
     {
      "datum": "2026-12-27",
-     "metingen": 3,
-     "goed": 3
+     "metingen": 4,
+     "goed": 4
     }
    ],
    "kent": {
@@ -244,8 +244,8 @@
     },
     {
      "datum": "2026-12-27",
-     "metingen": 3,
-     "goed": 3
+     "metingen": 4,
+     "goed": 4
     }
    ],
    "kent": {
