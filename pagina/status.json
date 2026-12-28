@@ -1,11 +1,11 @@
 {
- "bijgewerkt": "2026-12-27T23:32:14.125Z",
+ "bijgewerkt": "2026-12-28T00:02:16.153Z",
  "diensten": [
   {
    "id": "website",
    "naam": "Website",
    "status": "goed",
-   "ms": 316,
+   "ms": 446,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -26,6 +26,11 @@
      "datum": "2026-12-27",
      "metingen": 34,
      "goed": 34
+    },
+    {
+     "datum": "2026-12-28",
+     "metingen": 1,
+     "goed": 1
     }
    ]
   },
@@ -33,7 +38,7 @@
    "id": "portaal",
    "naam": "Klantportaal",
    "status": "goed",
-   "ms": 288,
+   "ms": 411,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -54,6 +59,11 @@
      "datum": "2026-12-27",
      "metingen": 34,
      "goed": 34
+    },
+    {
+     "datum": "2026-12-28",
+     "metingen": 1,
+     "goed": 1
     }
    ]
   },
@@ -61,7 +71,7 @@
    "id": "mail",
    "naam": "Stavanto Mail",
    "status": "goed",
-   "ms": 319,
+   "ms": 538,
    "dagen": [
     {
      "datum": "2026-12-25",
@@ -77,6 +87,11 @@
      "datum": "2026-12-27",
      "metingen": 34,
      "goed": 34
+    },
+    {
+     "datum": "2026-12-28",
+     "metingen": 1,
+     "goed": 1
     }
    ]
   },
@@ -105,6 +120,11 @@
      "datum": "2026-12-27",
      "metingen": 34,
      "goed": 34
+    },
+    {
+     "datum": "2026-12-28",
+     "metingen": 1,
+     "goed": 1
     }
    ]
   }
@@ -130,6 +150,11 @@
      "datum": "2026-12-27",
      "metingen": 34,
      "goed": 34
+    },
+    {
+     "datum": "2026-12-28",
+     "metingen": 1,
+     "goed": 1
     }
    ],
    "kent": {
@@ -159,6 +184,11 @@
      "datum": "2026-12-27",
      "metingen": 34,
      "goed": 34
+    },
+    {
+     "datum": "2026-12-28",
+     "metingen": 1,
+     "goed": 1
     }
    ],
    "kent": {
@@ -188,6 +218,11 @@
      "datum": "2026-12-27",
      "metingen": 34,
      "goed": 34
+    },
+    {
+     "datum": "2026-12-28",
+     "metingen": 1,
+     "goed": 1
     }
    ],
    "kent": {
@@ -217,6 +252,11 @@
      "datum": "2026-12-27",
      "metingen": 34,
      "goed": 34
+    },
+    {
+     "datum": "2026-12-28",
+     "metingen": 1,
+     "goed": 1
     }
    ],
    "kent": {
@@ -246,6 +286,11 @@
      "datum": "2026-12-27",
      "metingen": 34,
      "goed": 34
+    },
+    {
+     "datum": "2026-12-28",
+     "metingen": 1,
+     "goed": 1
     }
    ],
    "kent": {
