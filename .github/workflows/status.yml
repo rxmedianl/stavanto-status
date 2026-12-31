@@ -9,6 +9,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      testmail:
+        description: Stuur ook een testmail naar hallo@stavanto.nl
+        type: boolean
+        default: false
 permissions:
   contents: write
   issues: read
@@ -29,8 +34,16 @@ jobs:
         with:
           node-version: 22
       - run: node --test
+      # Hierin staat de versleutelde lijst met inschrijvers. Zie scripts/mailen.mjs.
+      - uses: actions/cache/restore@v4
+        with:
+          path: stand
+          key: stand-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: stand-
       - run: node scripts/controleer.mjs
         env:
+          MS_GEHEIM: ${{ secrets.MS_GEHEIM }}
+          STAND_BESTAND: stand/stand.bin
           GITHUB_TOKEN: ${{ github.token }}
           XCLOUD_TOKEN: ${{ secrets.XCLOUD_TOKEN }}
           XCLOUD_SERVER: ${{ secrets.XCLOUD_SERVER }}
@@ -69,3 +82,18 @@ jobs:
         if: steps.pagina2.outcome == 'failure'
         id: pagina3
         uses: actions/deploy-pages@v4
+      # Als laatste, zodat een probleem met de mail de pagina nooit tegenhoudt.
+      - name: Inschrijvers mailen
+        if: always() && github.ref == 'refs/heads/main'
+        run: node scripts/mailen.mjs
+        env:
+          MS_TENANT: ${{ secrets.MS_TENANT }}
+          MS_APP: ${{ secrets.MS_APP }}
+          MS_GEHEIM: ${{ secrets.MS_GEHEIM }}
+          STAND_BESTAND: stand/stand.bin
+          TESTMAIL: ${{ inputs.testmail && 'ja' || '' }}
+      - if: always() && github.ref == 'refs/heads/main' && hashFiles('stand/stand.bin') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: stand
+          key: stand-${{ github.run_id }}-${{ github.run_attempt }}

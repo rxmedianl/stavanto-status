@@ -28,6 +28,15 @@ Zonder sleutel blijft deze dienst weg. Geeft xCloud geen antwoord, dan staat er 
 
 In `aanbieders.json` staan bekende mailaanbieders. We kijken of hun servers voor ophalen en versturen antwoorden, zonder in te loggen. Bij Gmail tellen ook storingen mee die Google zelf meldt. Een server die nog nooit antwoordde, telt niet als storing: sommige aanbieders laten computers in een datacentrum niet toe. Zet hier geen mailservers van klanten in.
 
+## Automatische statusmails
+
+Meet deze pagina een storing die er na een minuut nog is, dan krijgen inschrijvers een mail. Ook als alles weer werkt. Dat gebeurt hier, zodat het ook werkt als onze eigen server plat ligt. Wat al in het klantportaal gemeld is, mailt het portaal zelf.
+
+1. Zet `MS_TENANT`, `MS_APP` en `MS_GEHEIM` onder Settings > Secrets and variables > Actions. Nooit in een bestand. Zonder deze drie mailt het portaal, zolang dat bereikbaar is.
+2. Kies Actions > Status bijwerken > Run workflow met het vinkje voor een testmail. Die gaat naar hallo@stavanto.nl.
+
+De lijst met inschrijvers komt uit het portaal en staat versleuteld in de cache van GitHub Actions, nooit in deze repository. Een oude lijst verdwijnt daar vanzelf. Zie `scripts/mailen.mjs`.
+
 ## Een storing of onderhoud melden
 
 Normaal doe je dit in het klantportaal, onder Beheer > Storing of onderhoud melden. Deze pagina haalt de meldingen daar op, en het portaal mailt iedereen die is ingeschreven.

@@ -3,6 +3,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { meetAanbieders } from './aanbieders.mjs';
+import { leesStand } from './mailen.mjs';
 
 const TRAAG_MS = 2500;
 const DAGEN = 90;
@@ -49,6 +50,14 @@ export async function meetServer({ sleutel, server }, haal = fetch) {
   const verbonden = gekozen.is_connected ?? (stand.includes('disconnected') || stand[0] === 'error' ? false : ['success', 'warning'].includes(stand[0]) || null);
   if (verbonden === null) return onbekend(`geen bruikbare stand, wel de velden ${Object.keys(gekozen).join(', ')}`);
   return { status: verbonden ? 'goed' : 'storing', ms: null };
+}
+
+// Een storing telt pas als hij er na een minuut nog is. Zo gaat er geen mail uit bij een hapering.
+export async function meetZeker(meetEen, pauze = 60000) {
+  const eerste = await meetEen();
+  if (eerste.status !== 'storing') return eerste;
+  await new Promise(klaar => setTimeout(klaar, pauze));
+  return meetEen();
 }
 
 export function werkBij(vorige, dienst, meting, datum) {
@@ -127,16 +136,18 @@ async function start() {
   const vorige = await readFile(new URL('status.json', map), 'utf8').then(JSON.parse).catch(() => ({ diensten: [], meldingen: [] }));
   const nu = new Date().toISOString();
   const gemeten = await Promise.all(diensten.map(async d =>
-    werkBij(vorige.diensten.find(v => v.id === d.id), d, d.bron === 'xcloud' ? await meetServer({ sleutel, server }) : await meet(d.url), nu.slice(0, 10))));
+    werkBij(vorige.diensten.find(v => v.id === d.id), d, await meetZeker(() => (d.bron === 'xcloud' ? meetServer({ sleutel, server }) : meet(d.url))), nu.slice(0, 10))));
   const mail = (await meetAanbieders(JSON.parse(await readFile(new URL('../aanbieders.json', import.meta.url), 'utf8')), vorige.aanbieders ?? []))
     .map(({ dienst, meting, extra }) => ({ ...werkBij(vorige.aanbieders?.find(v => v.id === dienst.id), dienst, meting, nu.slice(0, 10)), ...extra }));
   const [portaal, github] = await Promise.all([haalPortaal(vorige.meldingen), haalMeldingen(diensten, vorige.meldingen.filter(m => !String(m.id).startsWith('p')))]);
+  // Het portaal leest dit: mailen wij zelf, dan doet het portaal dat niet ook.
+  const mailt = Boolean((await leesStand())?.lezers);
   const meldingen = [...portaal, ...github].sort((a, b) => (a.begin < b.begin ? 1 : -1));
 
   await mkdir(new URL('plaatje/', map), { recursive: true });
   const woord = { goed: 'werkt', traag: 'is traag', storing: 'heeft een storing', onbekend: 'is niet gemeten' };
   await Promise.all([
-    writeFile(new URL('status.json', map), JSON.stringify({ bijgewerkt: nu, diensten: gemeten, aanbieders: mail, meldingen }, null, 1) + '\n'),
+    writeFile(new URL('status.json', map), JSON.stringify({ bijgewerkt: nu, mailt, diensten: gemeten, aanbieders: mail, meldingen }, null, 1) + '\n'),
     writeFile(new URL('feed.xml', map), maakFeed(meldingen, 'https://status.stavanto.nl/')),
     ...gemeten.map(d => writeFile(new URL(`plaatje/${d.id}.svg`, map), maakPlaatje(`${d.naam} ${woord[d.status]}`, d.status))),
   ]);
