@@ -1,12 +1,12 @@
 {
- "bijgewerkt": "2026-12-31T19:28:44.310Z",
+ "bijgewerkt": "2026-12-31T20:12:09.426Z",
  "mailt": true,
  "diensten": [
   {
    "id": "website",
    "naam": "Website",
    "status": "goed",
-   "ms": 551,
+   "ms": 576,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -45,8 +45,8 @@
     },
     {
      "datum": "2026-12-31",
-     "metingen": 33,
-     "goed": 33
+     "metingen": 34,
+     "goed": 34
     }
    ]
   },
@@ -54,7 +54,7 @@
    "id": "portaal",
    "naam": "Klantportaal",
    "status": "goed",
-   "ms": 500,
+   "ms": 545,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -93,8 +93,8 @@
     },
     {
      "datum": "2026-12-31",
-     "metingen": 33,
-     "goed": 33
+     "metingen": 34,
+     "goed": 34
     }
    ]
   },
@@ -102,7 +102,7 @@
    "id": "mail",
    "naam": "Stavanto Mail",
    "status": "goed",
-   "ms": 504,
+   "ms": 587,
    "dagen": [
     {
      "datum": "2026-12-25",
@@ -136,8 +136,8 @@
     },
     {
      "datum": "2026-12-31",
-     "metingen": 33,
-     "goed": 33
+     "metingen": 34,
+     "goed": 34
     }
    ]
   },
@@ -184,8 +184,8 @@
     },
     {
      "datum": "2026-12-31",
-     "metingen": 33,
-     "goed": 33
+     "metingen": 34,
+     "goed": 34
     }
    ]
   }
@@ -229,8 +229,8 @@
     },
     {
      "datum": "2026-12-31",
-     "metingen": 33,
-     "goed": 33
+     "metingen": 34,
+     "goed": 34
     }
    ],
    "kent": {
@@ -278,8 +278,8 @@
     },
     {
      "datum": "2026-12-31",
-     "metingen": 33,
-     "goed": 33
+     "metingen": 34,
+     "goed": 34
     }
    ],
    "kent": {
@@ -327,8 +327,8 @@
     },
     {
      "datum": "2026-12-31",
-     "metingen": 33,
-     "goed": 33
+     "metingen": 34,
+     "goed": 34
     }
    ],
    "kent": {
@@ -376,8 +376,8 @@
     },
     {
      "datum": "2026-12-31",
-     "metingen": 33,
-     "goed": 33
+     "metingen": 34,
+     "goed": 34
     }
    ],
    "kent": {
@@ -425,8 +425,8 @@
     },
     {
      "datum": "2026-12-31",
-     "metingen": 33,
-     "goed": 33
+     "metingen": 34,
+     "goed": 34
     }
    ],
    "kent": {
