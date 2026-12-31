@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { beslis, haalLezers, leesStand, maakHtml, maakOpen, maakPost, sluitOp, verstuur } from '../scripts/mailen.mjs';
+import { pathToFileURL } from 'node:url';
+import { beslis, bewaarPaginas, haalLezers, leesStand, maakHtml, maakOpen, maakPost, sluitOp, verstuur } from '../scripts/mailen.mjs';
 import { meetZeker } from '../scripts/controleer.mjs';
 
 const lezers = [{ mail: 'a@example.com', sleutel: 'sa' }, { mail: 'b@example.com', sleutel: 'sb' }];
@@ -91,6 +92,18 @@ test('een hapering van minder dan een minuut telt niet als storing', async () =>
 
 test('geheimen staan alleen bij de stappen die ze nodig hebben', async () => {
   const w = await readFile(new URL('../.github/workflows/status.yml', import.meta.url), 'utf8');
-  assert.equal(w.match(/secrets\.MS_GEHEIM/g).length, 2);
+  assert.equal(w.match(/secrets\.MS_GEHEIM/g).length, 3);
   assert.match(w, /always\(\) && github\.ref == 'refs\/heads\/main'\n\s+run: node scripts\/mailen\.mjs/);
+});
+
+test('elke mail is ook een pagina, zonder afmeldlink of adres, en die is na 30 dagen weg', async () => {
+  const map = pathToFileURL(`${await mkdtemp(join(tmpdir(), 'pagina-'))}/`), { post } = beslis(leeg, meting('10', { website: 'storing' }));
+  assert.equal(post[0].web, 'mail/202701011000-storing.html');
+  assert.match(maakHtml({ ...post[0], sleutel: 'abc' }), /status\.stavanto\.nl\/mail\/202701011000-storing\.html/);
+  await bewaarPaginas(post, map, new Date('2027-01-01T10:00:00Z'));
+  const html = await readFile(new URL(post[0].web, map), 'utf8');
+  assert.match(html, /noindex/);
+  assert.doesNotMatch(html, /Afmelden|statusmail|example/);
+  await bewaarPaginas([], map, new Date('2027-01-30T10:00:00Z')); assert.equal((await readdir(new URL('mail/', map))).length, 1);
+  await bewaarPaginas([], map, new Date('2027-02-01T10:00:00Z')); assert.equal((await readdir(new URL('mail/', map))).length, 0);
 });

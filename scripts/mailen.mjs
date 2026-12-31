@@ -2,7 +2,7 @@
 // Dit draait bij GitHub, dus ook als onze eigen server plat ligt.
 // Het logboek van deze taak is openbaar: zet er nooit adressen of antwoorden van anderen in.
 import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -40,6 +40,8 @@ export async function haalLezers(env = process.env, haal = fetch) {
   return lijst.map(({ mail, sleutel }) => ({ mail, sleutel }));
 }
 
+// Elke mail staat ook als pagina op de statuspagina, zonder iets over de ontvanger.
+const mailpad = (tijd, titel) => `mail/${tijd.slice(0, 16).replace(/\D/g, '')}-${/^\w+/.exec(titel)[0].toLowerCase()}.html`;
 const namen = lijst => new Intl.ListFormat('nl').format(lijst);
 const moment = t => new Intl.DateTimeFormat('nl-NL', { timeZone: 'Europe/Amsterdam', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(t));
 
@@ -52,7 +54,7 @@ export function beslis(stand, { bijgewerkt: tijd, diensten, meldingen = [] }) {
   const naam = id => diensten.find(d => d.id === id)?.naam ?? lopend[id];
   const nieuw = diensten.filter(d => d.status === 'storing' && !lopend[d.id] && !gemeld(meldingen, d.id, tijd)).map(d => d.id);
   const goed = Object.keys(lopend).filter(id => ['goed', 'traag'].includes(diensten.find(d => d.id === id)?.status));
-  const zet = (titel, tekst) => { for (const { mail } of stand.lezers) post.push({ mail, titel, tekst, pogingen: 0 }); };
+  const zet = (titel, tekst) => { for (const { mail } of stand.lezers) post.push({ mail, titel, tekst, web: mailpad(tijd, titel), pogingen: 0 }); };
   if (goed.length) {
     const terug = goed.map(naam);
     for (const id of goed) delete lopend[id];
@@ -67,19 +69,19 @@ export function beslis(stand, { bijgewerkt: tijd, diensten, meldingen = [] }) {
 }
 
 const veilig = s => String(s).replace(/[<>&"']/g, c => `&#${c.charCodeAt(0)};`);
-export function maakHtml({ titel, tekst, sleutel }) {
+export function maakHtml({ titel, tekst, sleutel, web }) {
   const letter = "font-family:Onest,'Segoe UI',Helvetica,Arial,sans-serif";
   const inhoud = tekst.split('\n\n').map(a => `<p style="margin:0 0 18px">${veilig(a)}</p>`).join('');
   return `<!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${veilig(titel)}</title></head>
 <body style="margin:0;padding:0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="padding:12px 0 24px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px;text-align:left">
-<tr><td bgcolor="#4B2BFF" style="background:#4B2BFF;border-radius:36px 0 0 0;padding:28px 32px;${letter};font-size:23px;line-height:34px;font-weight:700;color:#ffffff">Stavanto</td></tr>
+${web ? `<tr><td align="right" style="padding:0 12px 10px;${letter};font-size:14px;line-height:22px"><a href="${PAGINA}${web}" style="color:#4B2BFF;text-decoration:underline">Lees deze mail in je browser</a></td></tr>\n` : ''}<tr><td bgcolor="#4B2BFF" style="background:#4B2BFF;border-radius:36px 0 0 0;padding:28px 32px;${letter};font-size:23px;line-height:34px;font-weight:700;color:#ffffff">Stavanto</td></tr>
 <tr><td bgcolor="#ffffff" style="background:#ffffff;padding:36px 32px 22px;${letter};font-size:17px;line-height:27px;color:#0C0C0E">
 <h1 style="margin:0 0 18px;font-size:28px;line-height:34px;font-weight:700;color:#0C0C0E">${veilig(titel)}</h1>${inhoud}
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px"><tr><td bgcolor="#4B2BFF" style="background:#4B2BFF;border-radius:26px"><a href="${PAGINA}" style="display:inline-block;padding:15px 28px;${letter};font-size:17px;line-height:22px;font-weight:600;color:#ffffff;text-decoration:none">Bekijk de statuspagina</a></td></tr></table>
-<p style="margin:0 0 14px"><a href="${PORTAAL}/statusmail/${encodeURIComponent(sleutel)}" style="color:#4B2BFF;font-weight:600">Afmelden voor deze mails</a></p>
-<p style="margin:26px 0 14px">Groet,<br>Stavanto</p></td></tr></table></td></tr></table></body></html>`;
+<p style="margin:26px 0 14px">Groet,<br>Stavanto</p></td></tr>
+<tr><td style="padding:22px 32px 0;${letter};font-size:14px;line-height:22px;color:#5F5C72">${sleutel ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px"><tr><td style="border:2px solid #5F5C72;border-radius:22px"><a href="${PORTAAL}/statusmail/${encodeURIComponent(sleutel)}" style="display:inline-block;padding:9px 20px;${letter};font-size:15px;line-height:22px;font-weight:600;color:#0C0C0E;text-decoration:none">Afmelden</a></td></tr></table>` : ''}<a href="https://stavanto.nl" style="color:#5F5C72">stavanto.nl</a> · <a href="mailto:hallo@stavanto.nl" style="color:#5F5C72">hallo@stavanto.nl</a><br>Stavanto is een handelsnaam van RX Media Productions, KVK 91021812</td></tr></table></td></tr></table></body></html>`;
 }
 
 // Microsoft Graph: https://learn.microsoft.com/en-us/graph/api/user-sendmail
@@ -124,6 +126,36 @@ export async function verstuur(stand, stuur) {
   return { stand: { ...stand, post: over }, weg, mis };
 }
 
+/** Bewaart de mails als pagina, en gooit ze na 30 dagen weg. */
+export async function bewaarPaginas(post, map, nu = new Date()) {
+  const los = new URL('mail/', map), oud = new Date(nu - 30 * 864e5).toISOString().slice(0, 16).replace(/\D/g, '');
+  for (const naam of await readdir(los).catch(() => [])) if (naam.slice(0, 12) < oud) await rm(new URL(naam, los));
+  if (!post.length) return;
+  await mkdir(los, { recursive: true });
+  for (const p of new Map(post.map(x => [x.web, x])).values()) await writeFile(new URL(p.web, map), maakHtml({ titel: p.titel, tekst: p.tekst }).replace('<title>', '<meta name="robots" content="noindex"><title>'));
+}
+
+const bewaarStand = async (stand, env) => {
+  await mkdir(dirname(env.STAND_BESTAND), { recursive: true });
+  await writeFile(env.STAND_BESTAND, sluitOp(stand, env.MS_GEHEIM));
+};
+
+// Eerst zetten we de mails klaar, dan komt de pagina online en pas daarna gaan ze weg. Zo werkt de link in de mail meteen.
+async function zetKlaar(env = process.env) {
+  if (!(env.MS_TENANT && env.MS_APP && env.MS_GEHEIM)) return;
+  const oud = await leesStand(env);
+  let lezers;
+  try { lezers = await haalLezers(env); } catch (e) { console.warn(`De lijst met inschrijvers is niet opgehaald: ${/^(GitHub|het portaal) /.test(e.message) ? e.message : 'geen verbinding'}`); }
+  if (!lezers && !oud) return console.warn('Er is nog geen lijst met inschrijvers.');
+  const map = new URL('../pagina/', import.meta.url), status = JSON.parse(await readFile(new URL('status.json', map), 'utf8'));
+  let stand = { lopend: {}, post: [], ...oud, lezers: lezers ?? oud.lezers };
+  const stond = stand.post.length;
+  // Zonder `mailt` mailt het portaal nog. Dan bewaren we alleen de lijst.
+  if (status.mailt) stand = beslis(stand, status);
+  await bewaarPaginas(stand.post.slice(stond), map);
+  await bewaarStand(stand, env);
+}
+
 async function start(env = process.env) {
   if (!(env.MS_TENANT && env.MS_APP && env.MS_GEHEIM)) return console.log('Mailen staat uit: MS_TENANT, MS_APP en MS_GEHEIM zijn niet ingevuld.');
   const stuur = maakPost(env);
@@ -131,19 +163,12 @@ async function start(env = process.env) {
     await stuur('hallo@stavanto.nl', 'Test van de statusmails', maakHtml({ titel: 'Test van de statusmails', tekst: 'Deze mail komt van GitHub. Het versturen werkt.', sleutel: 'test' }));
     return console.log('De testmail is verstuurd.');
   }
-  const oud = await leesStand(env);
-  let lezers;
-  try { lezers = await haalLezers(env); } catch (e) { console.warn(`De lijst met inschrijvers is niet opgehaald: ${/^(GitHub|het portaal) /.test(e.message) ? e.message : 'geen verbinding'}`); }
-  if (!lezers && !oud) return console.warn('Er is nog geen lijst met inschrijvers.');
-  const status = JSON.parse(await readFile(new URL('../pagina/status.json', import.meta.url), 'utf8'));
-  let stand = { lopend: {}, post: [], ...oud, lezers: lezers ?? oud.lezers };
-  // Zonder `mailt` mailt het portaal nog. Dan bewaren we alleen de lijst.
-  if (status.mailt) stand = beslis(stand, status);
+  const stand = await leesStand(env);
+  if (!stand) return;
   const uit = await verstuur(stand, stuur);
-  await mkdir(dirname(env.STAND_BESTAND), { recursive: true });
-  await writeFile(env.STAND_BESTAND, sluitOp(uit.stand, env.MS_GEHEIM));
+  await bewaarStand(uit.stand, env);
   console.log(`Statusmails verstuurd: ${uit.weg}. Mislukt: ${uit.mis}.`);
   if (uit.mis) process.exitCode = 1;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) await start();
+if (import.meta.url === pathToFileURL(process.argv[1]).href) await (process.argv[2] === 'klaarzetten' ? zetKlaar() : start());

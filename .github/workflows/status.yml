@@ -47,6 +47,16 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           XCLOUD_TOKEN: ${{ secrets.XCLOUD_TOKEN }}
           XCLOUD_SERVER: ${{ secrets.XCLOUD_SERVER }}
+      # Zet de mails klaar en maakt er een pagina van. Mislukt dit, dan gaat de rest gewoon door.
+      - name: Mails klaarzetten
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: node scripts/mailen.mjs klaarzetten
+        env:
+          MS_TENANT: ${{ secrets.MS_TENANT }}
+          MS_APP: ${{ secrets.MS_APP }}
+          MS_GEHEIM: ${{ secrets.MS_GEHEIM }}
+          STAND_BESTAND: stand/stand.bin
       - name: Metingen bewaren
         run: |
           git config user.name "Stavanto status"
