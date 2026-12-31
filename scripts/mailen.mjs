@@ -81,9 +81,7 @@ const VOETLINKS = [['Account', PORTAAL, 'account'], ['Support', 'https://stavant
 const KLEIN = `${LETTER};font-size:14px;line-height:22px;color:#3F3C4E`;
 const GEGEVENS = `<table ${TABEL} width="100%"><tr><td class="sg" valign="top" style="${KLEIN}"><b class="st" style="font-weight:600;color:#0C0C0E">Stavanto</b><br>Handelsnaam van<br>RX Media Productions</td><td class="sg" valign="top" style="padding-left:16px;${KLEIN}">Postbus 6006<br>3130 DA Vlaardingen<br>KVK 91021812</td></tr></table>`;
 const voet = af => `<tr><td height="8" style="height:8px;font-size:0;line-height:0">&nbsp;</td></tr>
-<tr><td class="sv sg" bgcolor="#E6E1FF" style="background:#E6E1FF;border-radius:32px 32px 32px 0;padding:28px 26px 26px;${LETTER};font-size:15px;line-height:24px;color:#3F3C4E">
-<p class="st" style="margin:0 0 2px;font-size:19px;line-height:27px;font-weight:700;letter-spacing:-.3px;color:#0C0C0E">Heb je een vraag?</p>
-<p style="margin:0 0 18px">Mail ons op <a href="mailto:hallo@stavanto.nl" style="color:#3F3C4E">hallo@stavanto.nl</a>.</p>
+<tr><td class="sv sg" bgcolor="#E6E1FF" style="background:#E6E1FF;border-radius:32px 32px 32px 0;padding:26px 26px 26px;${LETTER};font-size:15px;line-height:24px;color:#3F3C4E">
 <table ${TABEL} width="100%" style="margin:0 0 22px"><tr>${VOETLINKS}</tr></table>
 <table ${TABEL} width="100%"><tr><td class="sr sg" style="border-top:1px solid #C3B9EE;padding:18px 0 0;${LETTER};font-size:15px;line-height:24px;color:#3F3C4E">${GEGEVENS}${af && `<table ${TABEL} style="margin:18px 0 0"><tr>${af}</tr></table>`}</td></tr></table></td></tr>`;
 const LABEL = { Storing: ['#FDE7E4', '#A3221A'], Opgelost: ['#D9F8E9', '#0A5C39'] };
