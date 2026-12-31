@@ -69,19 +69,27 @@ export function beslis(stand, { bijgewerkt: tijd, diensten, meldingen = [] }) {
 }
 
 const veilig = s => String(s).replace(/[<>&"']/g, c => `&#${c.charCodeAt(0)};`);
+const LETTER = "font-family:Onest,'Segoe UI',Helvetica,Arial,sans-serif", TABEL = 'role="presentation" cellpadding="0" cellspacing="0" border="0"';
+const LOGO = `<table ${TABEL}><tr>
+<td style="padding-right:11px"><table ${TABEL} width="30"><tr><td width="30" height="14" bgcolor="#4B2BFF" style="width:30px;height:14px;background:#4B2BFF;border-radius:7px 0 7px 7px;font-size:0;line-height:0">&nbsp;</td></tr><tr><td height="2" style="height:2px;font-size:0;line-height:0">&nbsp;</td></tr><tr><td width="30" height="14" bgcolor="#9A86FF" style="width:30px;height:14px;background:#9A86FF;border-radius:7px 7px 7px 0;font-size:0;line-height:0">&nbsp;</td></tr></table></td>
+<td style="${LETTER};font-size:22px;line-height:30px;font-weight:700;letter-spacing:-.5px;color:#0C0C0E">Stavanto</td></tr></table>`;
+// Zelfde ontwerp als de mails van het portaal (portaal/src/mailontwerp.mjs). Het eerste woord van de titel wordt een gekleurd label.
+const LABEL = { Storing: ['#FDE7E4', '#A3221A'], Opgelost: ['#D9F8E9', '#0A5C39'] };
 export function maakHtml({ titel, tekst, sleutel, web }) {
-  const letter = "font-family:Onest,'Segoe UI',Helvetica,Arial,sans-serif";
+  const [, woord, rest = titel] = titel.match(/^(Storing|Opgelost): (.+)$/s) ?? [], kop = rest[0].toUpperCase() + rest.slice(1);
   const inhoud = tekst.split('\n\n').map(a => `<p style="margin:0 0 18px">${veilig(a)}</p>`).join('');
+  const label = woord ? `<table ${TABEL} style="margin:0 0 16px"><tr><td bgcolor="${LABEL[woord][0]}" style="background:${LABEL[woord][0]};border-radius:9px 0 9px 9px;padding:5px 12px;${LETTER};font-size:14px;line-height:20px;font-weight:600;color:${LABEL[woord][1]}">${woord}</td></tr></table>` : '';
+  const af = sleutel ? `<td style="border:1px solid #5F5C72;border-radius:12px 0 12px 12px"><a href="${PORTAAL}/statusmail/${encodeURIComponent(sleutel)}" style="display:inline-block;padding:10px 18px;${LETTER};font-size:15px;line-height:22px;font-weight:600;color:#0C0C0E;text-decoration:none">Afmelden</a></td>` : '';
+  const lees = web ? `<td style="padding-left:${af ? 18 : 0}px"><a href="${PAGINA}${web}" style="${LETTER};font-size:15px;line-height:22px;color:#0C0C0E;text-decoration:underline">Lees in je browser</a></td>` : '';
   return `<!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${veilig(titel)}</title></head>
-<body style="margin:0;padding:0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="padding:12px 0 24px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px;text-align:left">
-${web ? `<tr><td align="right" style="padding:0 12px 10px;${letter};font-size:14px;line-height:22px"><a href="${PAGINA}${web}" style="color:#4B2BFF;text-decoration:underline">Lees deze mail in je browser</a></td></tr>\n` : ''}<tr><td bgcolor="#4B2BFF" style="background:#4B2BFF;border-radius:36px 0 0 0;padding:28px 32px;${letter};font-size:23px;line-height:34px;font-weight:700;color:#ffffff">Stavanto</td></tr>
-<tr><td bgcolor="#ffffff" style="background:#ffffff;padding:36px 32px 22px;${letter};font-size:17px;line-height:27px;color:#0C0C0E">
-<h1 style="margin:0 0 18px;font-size:28px;line-height:34px;font-weight:700;color:#0C0C0E">${veilig(titel)}</h1>${inhoud}
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px"><tr><td bgcolor="#4B2BFF" style="background:#4B2BFF;border-radius:26px"><a href="${PAGINA}" style="display:inline-block;padding:15px 28px;${letter};font-size:17px;line-height:22px;font-weight:600;color:#ffffff;text-decoration:none">Bekijk de statuspagina</a></td></tr></table>
-<p style="margin:26px 0 14px">Groet,<br>Stavanto</p></td></tr>
-<tr><td style="padding:22px 32px 0;${letter};font-size:14px;line-height:22px;color:#5F5C72">${sleutel ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px"><tr><td style="border:2px solid #5F5C72;border-radius:22px"><a href="${PORTAAL}/statusmail/${encodeURIComponent(sleutel)}" style="display:inline-block;padding:9px 20px;${letter};font-size:15px;line-height:22px;font-weight:600;color:#0C0C0E;text-decoration:none">Afmelden</a></td></tr></table>` : ''}<a href="https://stavanto.nl" style="color:#5F5C72">stavanto.nl</a> · <a href="mailto:hallo@stavanto.nl" style="color:#5F5C72">hallo@stavanto.nl</a><br>Stavanto is een handelsnaam van RX Media Productions, KVK 91021812</td></tr></table></td></tr></table></body></html>`;
+<body style="margin:0;padding:0;background:#F3F1FB"><table ${TABEL} width="100%" bgcolor="#F3F1FB" style="background:#F3F1FB"><tr><td align="center" style="padding:28px 12px 36px">
+<table ${TABEL} width="100%" style="max-width:580px;text-align:left"><tr><td style="padding:0 14px 20px">${LOGO}</td></tr>
+<tr><td bgcolor="#ffffff" style="background:#ffffff;border-radius:32px 0 32px 32px;padding:34px 26px 14px;${LETTER};font-size:17px;line-height:27px;color:#0C0C0E">
+${label}<h1 style="margin:0 0 18px;font-size:29px;line-height:35px;font-weight:700;letter-spacing:-.7px;color:#0C0C0E">${veilig(kop)}</h1>${inhoud}
+<table ${TABEL} style="margin:10px 0 26px"><tr><td bgcolor="#4B2BFF" style="background:#4B2BFF;border-radius:18px 0 18px 18px"><a href="${PAGINA}" style="display:inline-block;padding:16px 28px;${LETTER};font-size:17px;line-height:22px;font-weight:600;color:#ffffff;text-decoration:none">Bekijk de statuspagina</a></td></tr></table>
+<p style="margin:26px 0 18px">Groet,<br><b style="font-weight:600">Stavanto</b></p></td></tr>
+<tr><td style="padding:24px 14px 0;${LETTER};font-size:14px;line-height:22px;color:#5F5C72">${af || lees ? `<table ${TABEL} style="margin:0 0 18px"><tr>${af}${lees}</tr></table>` : ''}<a href="https://stavanto.nl" style="color:#5F5C72">stavanto.nl</a> · <a href="mailto:hallo@stavanto.nl" style="color:#5F5C72">hallo@stavanto.nl</a><br>Stavanto is een handelsnaam van RX Media Productions, KVK 91021812</td></tr></table></td></tr></table></body></html>`;
 }
 
 // Microsoft Graph: https://learn.microsoft.com/en-us/graph/api/user-sendmail
