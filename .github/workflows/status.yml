@@ -29,7 +29,10 @@ jobs:
       name: github-pages
       url: ${{ steps.pagina.outputs.page_url || steps.pagina2.outputs.page_url || steps.pagina3.outputs.page_url }}
     steps:
+      # De nieuwste stand, niet die van toen de beurt in de rij ging staan. Anders botsen de metingen van twee beurten.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
