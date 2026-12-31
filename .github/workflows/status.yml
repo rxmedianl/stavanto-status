@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.pagina.outputs.page_url }}
+      url: ${{ steps.pagina.outputs.page_url || steps.pagina2.outputs.page_url || steps.pagina3.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -49,6 +49,23 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: pagina
-      - if: steps.pages.outputs.aan == 'true'
+      # GitHub vindt het net geüploade pakketje soms nog niet ("No artifacts named github-pages").
+      # Daarom tot drie pogingen. Alleen als ook de laatste mislukt, mislukt de taak.
+      - name: Publiceren
+        if: steps.pages.outputs.aan == 'true'
         id: pagina
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.pagina.outcome == 'failure'
+        run: sleep 20
+      - name: Publiceren, tweede poging
+        if: steps.pagina.outcome == 'failure'
+        id: pagina2
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.pagina2.outcome == 'failure'
+        run: sleep 60
+      - name: Publiceren, laatste poging
+        if: steps.pagina2.outcome == 'failure'
+        id: pagina3
         uses: actions/deploy-pages@v4
