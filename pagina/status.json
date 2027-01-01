@@ -1,12 +1,12 @@
 {
- "bijgewerkt": "2027-01-01T21:31:33.979Z",
+ "bijgewerkt": "2027-01-01T21:54:46.109Z",
  "mailt": true,
  "diensten": [
   {
    "id": "website",
    "naam": "Website",
    "status": "goed",
-   "ms": 539,
+   "ms": 566,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -50,8 +50,8 @@
     },
     {
      "datum": "2027-01-01",
-     "metingen": 28,
-     "goed": 28
+     "metingen": 29,
+     "goed": 29
     }
    ]
   },
@@ -59,7 +59,7 @@
    "id": "portaal",
    "naam": "Klantportaal",
    "status": "goed",
-   "ms": 489,
+   "ms": 522,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -103,8 +103,8 @@
     },
     {
      "datum": "2027-01-01",
-     "metingen": 28,
-     "goed": 28
+     "metingen": 29,
+     "goed": 29
     }
    ]
   },
@@ -112,7 +112,7 @@
    "id": "mail",
    "naam": "Stavanto Mail",
    "status": "goed",
-   "ms": 490,
+   "ms": 543,
    "dagen": [
     {
      "datum": "2026-12-25",
@@ -151,8 +151,8 @@
     },
     {
      "datum": "2027-01-01",
-     "metingen": 28,
-     "goed": 28
+     "metingen": 29,
+     "goed": 29
     }
    ]
   },
@@ -204,8 +204,8 @@
     },
     {
      "datum": "2027-01-01",
-     "metingen": 28,
-     "goed": 28
+     "metingen": 29,
+     "goed": 29
     }
    ]
   }
@@ -254,8 +254,8 @@
     },
     {
      "datum": "2027-01-01",
-     "metingen": 28,
-     "goed": 28
+     "metingen": 29,
+     "goed": 29
     }
    ],
    "kent": {
@@ -308,8 +308,8 @@
     },
     {
      "datum": "2027-01-01",
-     "metingen": 28,
-     "goed": 28
+     "metingen": 29,
+     "goed": 29
     }
    ],
    "kent": {
@@ -362,8 +362,8 @@
     },
     {
      "datum": "2027-01-01",
-     "metingen": 28,
-     "goed": 28
+     "metingen": 29,
+     "goed": 29
     }
    ],
    "kent": {
@@ -416,8 +416,8 @@
     },
     {
      "datum": "2027-01-01",
-     "metingen": 28,
-     "goed": 28
+     "metingen": 29,
+     "goed": 29
     }
    ],
    "kent": {
@@ -470,8 +470,8 @@
     },
     {
      "datum": "2027-01-01",
-     "metingen": 28,
-     "goed": 28
+     "metingen": 29,
+     "goed": 29
     }
    ],
    "kent": {
