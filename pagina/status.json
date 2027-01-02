@@ -1,12 +1,12 @@
 {
- "bijgewerkt": "2027-01-02T06:51:54.143Z",
+ "bijgewerkt": "2027-01-02T07:39:51.895Z",
  "mailt": true,
  "diensten": [
   {
    "id": "website",
    "naam": "Website",
    "status": "goed",
-   "ms": 606,
+   "ms": 532,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -55,8 +55,8 @@
     },
     {
      "datum": "2027-01-02",
-     "metingen": 9,
-     "goed": 9
+     "metingen": 10,
+     "goed": 10
     }
    ]
   },
@@ -64,7 +64,7 @@
    "id": "portaal",
    "naam": "Klantportaal",
    "status": "goed",
-   "ms": 573,
+   "ms": 480,
    "dagen": [
     {
      "datum": "2026-12-24",
@@ -113,8 +113,8 @@
     },
     {
      "datum": "2027-01-02",
-     "metingen": 9,
-     "goed": 9
+     "metingen": 10,
+     "goed": 10
     }
    ]
   },
@@ -122,7 +122,7 @@
    "id": "mail",
    "naam": "Stavanto Mail",
    "status": "goed",
-   "ms": 572,
+   "ms": 491,
    "dagen": [
     {
      "datum": "2026-12-25",
@@ -166,8 +166,8 @@
     },
     {
      "datum": "2027-01-02",
-     "metingen": 9,
-     "goed": 9
+     "metingen": 10,
+     "goed": 10
     }
    ]
   },
@@ -224,8 +224,8 @@
     },
     {
      "datum": "2027-01-02",
-     "metingen": 9,
-     "goed": 9
+     "metingen": 10,
+     "goed": 10
     }
    ]
   }
@@ -279,8 +279,8 @@
     },
     {
      "datum": "2027-01-02",
-     "metingen": 9,
-     "goed": 9
+     "metingen": 10,
+     "goed": 10
     }
    ],
    "kent": {
@@ -338,8 +338,8 @@
     },
     {
      "datum": "2027-01-02",
-     "metingen": 9,
-     "goed": 9
+     "metingen": 10,
+     "goed": 10
     }
    ],
    "kent": {
@@ -397,8 +397,8 @@
     },
     {
      "datum": "2027-01-02",
-     "metingen": 9,
-     "goed": 9
+     "metingen": 10,
+     "goed": 10
     }
    ],
    "kent": {
@@ -456,8 +456,8 @@
     },
     {
      "datum": "2027-01-02",
-     "metingen": 9,
-     "goed": 9
+     "metingen": 10,
+     "goed": 10
     }
    ],
    "kent": {
@@ -515,8 +515,8 @@
     },
     {
      "datum": "2027-01-02",
-     "metingen": 9,
-     "goed": 9
+     "metingen": 10,
+     "goed": 10
     }
    ],
    "kent": {
